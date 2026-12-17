@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Robert Gordon — UGC and paid-social creative strategy. Production work from Lucyd, labeled SPEC VSL scripts, angle sheet, and creative-test offer." />
+<link rel="icon" href="data:," />
+<title>Robert Gordon — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f5; --surface:#ffffff; --ink:#16181d; --muted:#5b6068; --faint:#8a8f98;
+    --line:#e3e3de; --accent:#b91c1c; --accent-ink:#991b1b; --accent-soft:#fdf0f0;
+    --spec-bg:#16181d; --spec-ink:#f5f5f2;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101114; --surface:#17191e; --ink:#f2f2ef; --muted:#a7abb3; --faint:#7c818a;
+      --line:#2a2d33; --accent:#f87171; --accent-ink:#fca5a5; --accent-soft:#2a1a1a;
+      --spec-bg:#f2f2ef; --spec-ink:#16181d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent-ink); text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--accent)}
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px}
+
+  /* ---------- top nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  nav a{
+    color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600;
+    padding:8px 10px; border-radius:999px; white-space:nowrap; min-height:36px;
+    display:inline-flex; align-items:center;
+  }
+  nav a:hover{color:var(--ink); background:var(--surface)}
+  nav .brand{color:var(--ink); font-weight:800; letter-spacing:-.01em; padding-left:0}
+  nav .brand:hover{background:transparent}
+  @media (max-width:760px){ nav{position:static} section,footer{scroll-margin-top:12px} }
+
+  /* ---------- hero ---------- */
+  header{padding:64px 0 8px}
+  .role{font-size:15px; font-weight:700; color:var(--accent-ink); margin:0 0 10px}
+  h1{font-size:clamp(40px,8vw,68px); line-height:1.02; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
+  .lede{font-size:clamp(18px,2.6vw,21px); line-height:1.55; color:var(--muted); max-width:44em; margin:0 0 26px}
+  .lede strong{color:var(--ink); font-weight:700}
+  .contact-line{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; color:var(--muted); margin-bottom:40px}
+  .contact-line a{font-weight:600; padding:4px 0}
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;
+  }
+  .stat{background:var(--surface); padding:20px 22px}
+  .stat b{display:block; font-size:32px; letter-spacing:-.02em; line-height:1.1}
+  .stat span{font-size:14px; color:var(--muted); line-height:1.45; display:block; margin-top:4px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} .stat{padding:16px 20px} .stat b{font-size:26px} header{padding-top:40px} }
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 6px; scroll-margin-top:64px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:18px; margin-bottom:22px; flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500}
+  h2{font-size:clamp(25px,4.5vw,34px); letter-spacing:-.02em; line-height:1.15; margin:0; font-weight:800}
+  h3{font-size:20px; letter-spacing:-.01em; margin:30px 0 10px; font-weight:700}
+  h4{font-size:16px; margin:24px 0 8px; font-weight:700}
+  p{margin:0 0 14px; max-width:46em}
+  .muted{color:var(--muted)}
+  ul{margin:0 0 16px; padding-left:1.15em; max-width:46em}
+  li{margin-bottom:8px}
+  li::marker{color:var(--accent)}
+  ol{margin:0 0 16px; padding-left:1.3em; max-width:46em}
+  ol li{margin-bottom:8px}
+  ol li::marker{color:var(--accent-ink); font-weight:700}
+
+  .proof-list{list-style:none; padding:0; max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .proof-list li{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; margin:0; font-size:15.5px; line-height:1.6;
+  }
+  @media (max-width:700px){ .proof-list{grid-template-columns:1fr} }
+
+  .method{counter-reset:step; list-style:none; padding:0; max-width:none}
+  .method li{
+    counter-increment:step; display:flex; gap:16px; padding:16px 0; margin:0;
+    border-bottom:1px solid var(--line); align-items:flex-start;
+  }
+  .method li:last-child{border-bottom:none}
+  .method li::before{
+    content:counter(step); flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    background:var(--ink); color:var(--bg); font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+  .method p{margin:0; padding-top:3px}
+
+  .note{
+    background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    border-radius:var(--radius); padding:20px 22px; margin:26px 0 0;
+  }
+  .note p{margin:0}
+  .note .note-title{font-weight:800; margin-bottom:6px}
+
+  /* ---------- work samples ---------- */
+  .sample{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; margin-bottom:18px}
+  .sample .tag{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--accent-ink); text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px}
+  .sample h3{margin:0 0 12px; font-size:22px}
+  .sample p, .sample ul{max-width:none}
+  @media (max-width:640px){ .sample{padding:20px} }
+  .headline-list{list-style:none; padding:0}
+  .headline-list li{padding:12px 0; border-bottom:1px solid var(--line); margin:0}
+  .headline-list li:last-child{border-bottom:none; padding-bottom:2px}
+  .headline-list .hl{font-weight:800; letter-spacing:-.01em}
+  .headline-list .desc{color:var(--muted); font-size:15.5px}
+
+  /* ---------- spec ---------- */
+  .spec-badge{
+    display:inline-block; background:var(--spec-bg); color:var(--spec-ink);
+    font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500;
+    letter-spacing:.1em; padding:5px 10px; border-radius:6px; text-transform:uppercase;
+  }
+  .spec-meta{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 26px; margin:18px 0 8px}
+  .spec-meta ul{margin:0; max-width:none}
+  .spec-meta li:last-child{margin-bottom:0}
+  @media (max-width:640px){ .spec-meta{padding:18px 20px} }
+
+  .beat{display:grid; grid-template-columns:170px 1fr; gap:8px 26px; padding:20px 0; border-bottom:1px solid var(--line)}
+  .beat:last-of-type{border-bottom:none}
+  .beat .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); padding-top:5px; line-height:1.5}
+  .beat .when b{display:block; color:var(--ink); font-family:"Archivo",sans-serif; font-size:15.5px; letter-spacing:-.01em}
+  .beat blockquote{
+    margin:0; font-family:"Newsreader",Georgia,serif; font-size:19px; line-height:1.6;
+  }
+  @media (max-width:700px){
+    .beat{grid-template-columns:1fr; gap:6px}
+    .beat .when b{display:inline; margin-left:8px}
+    .beat blockquote{font-size:18px}
+  }
+  .script-note{font-size:14.5px; color:var(--muted); font-style:italic; margin-top:14px}
+
+  /* ---------- angle sheet table ---------- */
+  .table-scroll{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
+  table{border-collapse:collapse; width:100%; font-size:15px; line-height:1.55}
+  th,td{text-align:left; vertical-align:top; padding:14px 18px; border-bottom:1px solid var(--line)}
+  thead th{background:var(--ink); color:var(--bg); font-size:14px; letter-spacing:.01em}
+  tbody th{font-weight:700; white-space:nowrap; width:150px}
+  tbody tr:last-child th, tbody tr:last-child td{border-bottom:none}
+  @media (max-width:760px){
+    .table-scroll{border:none; background:transparent; overflow:visible}
+    table, tbody, tr, th, td{display:block; width:100%}
+    thead{display:none}
+    tbody tr{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:12px}
+    tbody th{border:none; padding:0 0 10px; font-size:16px; white-space:normal}
+    tbody td{border:none; padding:0 0 12px}
+    tbody td:last-child{padding-bottom:0}
+    tbody td::before{
+      content:attr(data-label); display:block; font-family:"IBM Plex Mono",monospace;
+      font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:3px;
+    }
+  }
+
+  /* ---------- offer / contact ---------- */
+  .offer{
+    background:var(--ink); color:var(--bg); border-radius:18px; padding:36px 38px; margin-top:6px;
+  }
+  .offer h2{color:var(--bg)}
+  .offer p{font-size:19px; line-height:1.6; margin:14px 0 0; max-width:40em}
+  @media (max-width:640px){ .offer{padding:26px 24px} .offer p{font-size:17.5px} }
+
+  footer{padding:52px 0 64px}
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px}
+  .contact-card .name{font-size:22px; font-weight:800; letter-spacing:-.01em; margin:0 0 4px}
+  .contact-card .where{color:var(--muted); margin:0 0 18px}
+  .contact-links{display:flex; flex-wrap:wrap; gap:10px}
+  .contact-links a{
+    display:inline-flex; align-items:center; min-height:44px; padding:10px 18px;
+    border:1px solid var(--line); border-radius:999px; text-decoration:none;
+    color:var(--ink); font-weight:600; font-size:15px; background:var(--bg);
+  }
+  .contact-links a:hover{border-color:var(--accent); color:var(--accent-ink)}
+  .contact-links a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .contact-links a.primary{color:#1a0d0d} }
+  .fineprint{font-size:13.5px; color:var(--faint); margin-top:22px}
+
+  @media print{
+    nav{display:none}
+    body{background:#fff; color:#000; font-size:11.5pt}
+    section{padding-top:28px}
+    .offer{background:#fff; color:#000; border:2px solid #000}
+    .offer h2{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Portfolio sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Robert Gordon</a>
+    <a href="#proof">Production proof</a>
+    <a href="#method">How I build</a>
+    <a href="#work">Selected work</a>
+    <a href="#spec1">SPEC VSL 1</a>
+    <a href="#spec2">SPEC VSL 2</a>
+    <a href="#angle-sheet">Angle sheet</a>
+    <a href="#offer">Creative test</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header>
+    <p class="role">UGC and paid-social creative strategy</p>
+    <h1>Robert Gordon</h1>
+    <p class="lede">Junior Creative Strategist at <strong>Lucyd</strong> since May 2026, building UGC briefs and static ad concepts for Meta and TikTok across <strong>12 ecommerce cannabis, hemp and wellness brands</strong> — policy-compliant creative in regulated categories, iterated from performance data.</p>
+    <div class="contact-line">
+      <span>Tel Aviv, Israel (European hours)</span>
+      <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+      <a href="https://linkedin.com/in/robert-wayne-gordon-jr">linkedin.com/in/robert-wayne-gordon-jr</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12 brands</b><span>ecommerce cannabis, hemp and wellness brands across Meta and TikTok</span></div>
+      <div class="stat"><b>6 / week</b><span>new concepts on the lead account&rsquo;s weekly UGC pipeline, angle to deliverable review</span></div>
+      <div class="stat"><b>50 blocks</b><span>Meta ad copy set delivered across four brands</span></div>
+    </div>
+  </header>
+
+  <!-- 01 Production proof -->
+  <section id="proof">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Production proof — Lucyd</h2></div>
+    <p class="muted">Junior Creative Strategist, May 2026–present</p>
+    <ul class="proof-list">
+      <li>UGC video briefs and static ad concepts for Meta and TikTok across 12 ecommerce cannabis, hemp and wellness brands</li>
+      <li>Weekly UGC pipeline for a lead account: 6 new concepts a week, from angle and hook through creator briefing on Billo to deliverable review</li>
+      <li>Iteration from performance data: hook rate, CTR, CPA, ROAS and hold rate turned into new angles and tests</li>
+      <li>Policy-compliant creative in regulated categories: 21+ gating, no health or potency claims</li>
+      <li>50-block Meta ad copy set delivered across four brands</li>
+      <li>AI workflows for brief writing and static production (Claude, Flux, Higgsfield); redesigned the brief template to separate strategy from creator direction</li>
+    </ul>
+  </section>
+
+  <!-- 02 Method -->
+  <section id="method">
+    <div class="sec-head"><span class="sec-num">02</span><h2>How I build a concept</h2></div>
+    <ol class="method">
+      <li><p>Start from the data: which hooks hold, which angles convert, where viewers drop.</p></li>
+      <li><p>One clear angle per concept, written for a specific audience moment — not a feature list.</p></li>
+      <li><p>Hook in the first two seconds, honest demo in the middle, one clear next step at the end.</p></li>
+      <li><p>Compliance built in from the first draft: comfort and routine language, no disease, cure or potency claims.</p></li>
+      <li><p>Ship, read the numbers, iterate the winner, kill the loser and write down why.</p></li>
+    </ol>
+    <div class="note">
+      <p class="note-title">About the samples in this portfolio</p>
+      <p>My production work is UGC briefs and ad scripts. The two longer-form scripts that follow are labeled SPEC samples, written to show short-VSL structure. Brand names in them are invented for the samples. I welcome a creative test on your product.</p>
+    </div>
+  </section>
+
+  <!-- 03 Selected production work -->
+  <section id="work">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Selected production work (Lucyd)</h2></div>
+
+    <article class="sample">
+      <p class="tag">Sample 1 — UGC video brief</p>
+      <h3>Road Trip — &ldquo;No Comment&rdquo; (mushroom gummies brand)</h3>
+      <p><strong>Concept:</strong> the creator plays the loudest skeptic in the comments — months of &ldquo;this stuff is fake&rdquo; — orders the free sample still talking it down, tries it, then silently deletes every one of his own comments. The delete is the punchline; nothing is explained out loud.</p>
+      <ul>
+        <li><strong>Direction:</strong> commit to the skeptic completely in the first half, no winking; the silent delete at the end lands harder the more genuine the doubt was</li>
+        <li><strong>Compliance built into the brief:</strong> 21+ only in frame, no driving or car interiors, no statements about how the product made him feel, no naming ingredients beyond approved lines, no swearing</li>
+        <li><strong>Production detail:</strong> a purpose-built mock comment page for screen recording, so no real app, usernames or handles appear on screen</li>
+        <li><strong>Why it works:</strong> the format turns the category&rsquo;s biggest objection (skepticism) into the story, and the product never has to make a claim</li>
+      </ul>
+    </article>
+
+    <article class="sample">
+      <p class="tag">Sample 2 — Static ad concepts</p>
+      <h3>Molten — THC cola brand (6 concepts, Meta/Instagram)</h3>
+      <p><strong>Strategic note:</strong> test a harder alcohol-replacement position against a category of soft fruity seltzer branding, using whiskey-cola familiarity as the wedge. Concepts stay simple and product-forward; credibility and personality are carried by copy.</p>
+      <ul class="headline-list">
+        <li><span class="hl">&ldquo;CALI SOBER.&rdquo;</span> <span class="desc">— single can on a flat red field, fine-print 0% ALCOHOL badge. USP: zero alcohol, 5mg per can</span></li>
+        <li><span class="hl">&ldquo;THE ONLY THC DRINK THAT DOESN&rsquo;T TASTE LIKE A BATH BOMB.&rdquo;</span> <span class="desc">— one dark can upright, pastel competitor cans knocked over around it. USP: smoky cola flavor, category differentiation</span></li>
+        <li><span class="hl">&ldquo;WE TOOK OUT THE ALCOHOL. NOT THE BUZZ.&rdquo;</span> <span class="desc">— can and poured glass, gold burst badge. USP: zero alcohol, whiskey-cola ritual</span></li>
+        <li><span class="hl">&ldquo;YOU&rsquo;LL FEEL F#KING INVINCIBLE.&rdquo;</span> <span class="desc">— subhead: &ldquo;legally we have to remind you that you won&rsquo;t be.&rdquo; Single can centered on black, unbranded whiskey bottles cropped at the neck flanking it. USP: whiskey cola flavor, zero alcohol</span></li>
+        <li><span class="hl">&ldquo;DRINK LIKE A MAN. FEEL LIKE A GOD.&rdquo;</span> <span class="desc">— eight cans arranged in two rows of four, 8 PACK VARIETY set large across the top of the frame. USP: 8 pack format, zero alcohol</span></li>
+        <li><span class="hl">&ldquo;A MAN&rsquo;S VERSION OF A WHISKEY COLA.&rdquo;</span> <span class="desc">— maker named in frame (&ldquo;Forged by Steelhead Aleworks, Wisconsin&rdquo;) for credibility</span></li>
+      </ul>
+      <p style="margin-top:16px"><strong>Compliance review included with the batch:</strong> flagged effect-claim headlines (&ldquo;buzz,&rdquo; &ldquo;feel invincible&rdquo;) with safer same-shape swaps, substitution-framing risk on &ldquo;Cali sober,&rdquo; in-image regulated terms on pack shots, and unbranded-competitor rules — each with a recommended fix before client or Meta review.</p>
+    </article>
+
+    <p class="muted">Full briefs and concept decks available on request.</p>
+  </section>
+
+  <!-- 04 SPEC VSL 1 -->
+  <section id="spec1">
+    <div class="sec-head"><span class="sec-num">04</span><h2>SPEC VSL 1 — At-Home Back-Comfort Device</h2></div>
+    <p><span class="spec-badge">SPEC — fictional product, not client work</span></p>
+    <div class="spec-meta">
+      <ul>
+        <li><strong>Spec product:</strong> &ldquo;BackEase Home&rdquo; — a fictional at-home back-comfort device used while lying down or seated, designed to support the muscles around the spine as part of a daily comfort routine.</li>
+        <li><strong>Audience:</strong> US adults, roughly 45–70, who feel everyday back stiffness from sitting, driving, gardening, or sleeping in one position. They are skeptical, have tried stretching, heat, and creams, and do not want another appointment-based routine.</li>
+        <li><strong>Format:</strong> Short VSL, 2–3 minutes, voiceover or on-camera presenter with b-roll. Captions on.</li>
+        <li><strong>Core promise (compliant):</strong> A simple at-home routine that helps you feel more comfortable and move through your morning more easily. Not a treatment. Not a cure.</li>
+        <li><strong>Awareness level:</strong> Problem-aware to solution-aware. They know their back feels stiff; they do not yet believe a home routine will help.</li>
+      </ul>
+    </div>
+
+    <h3>Main script (SPEC)</h3>
+    <div class="beat">
+      <div class="when">[0:00–0:15]<b>Hook</b></div>
+      <blockquote>&ldquo;If your back feels stiffest in the first ten minutes of the morning, this is for you. Not a miracle. Not a cure. Just a simple at-home routine that helps a lot of people start the day feeling more comfortable. Let me show you how it works.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[0:15–0:45]<b>Problem</b></div>
+      <blockquote>&ldquo;You know the moment. You sit up, swing your legs out of bed, and your lower back feels tight before your feet even touch the floor. Then it follows you — into the car, into your desk chair, into the garden. By evening, you&rsquo;re choosing the comfortable chair over the walk you actually wanted to take. And the usual options ask a lot: appointments across town, complicated exercise programs, or products you use once and forget in a drawer.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[0:45–1:20]<b>Mechanism</b></div>
+      <blockquote>&ldquo;BackEase Home was designed around a simple idea: support plus routine. You use it at home, lying down or seated, for a short session as part of your morning or evening. The shape is made to support the muscles around your spine while you relax into it — no straps to wrestle with, no app to learn, no workout to dread. Think of it less like equipment and more like a reset ritual: same time, same place, a few quiet minutes where your back gets support instead of another hour of slouching. The device does the supporting. The routine does the compounding.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[1:20–1:50]<b>Proof — routine framing (no testimonials, no statistics)</b></div>
+      <blockquote>&ldquo;Here&rsquo;s what that routine actually looks like. Wake up. Coffee on. Ten minutes with BackEase Home while you check the news. Then shoes on and out the door. That&rsquo;s it. No driving anywhere. No changing clothes. No hoping you remember a complicated program. People stick with routines that fit inside a life they already have — and this one is built to fit between waking up and walking out. Comfort you can repeat beats intensity you quit by Friday.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[1:50–2:20]<b>Objections</b></div>
+      <blockquote>&ldquo;Now, three honest answers. First: is this a medical treatment? No. It is a comfort routine, and if you have ongoing or worsening pain, talk to a qualified professional. Second: is it complicated? If you can lie down and press one button, you can use it. Third: what if it doesn&rsquo;t suit you? Check the brand&rsquo;s actual guarantee and return terms before you buy — clear terms, stated up front. We would rather earn your trust with clear terms than pressure you with hype.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[2:20–2:45]<b>Close</b></div>
+      <blockquote>&ldquo;So if stiff mornings have been quietly shrinking your day, try giving your back ten supported minutes instead. Tap the link, check the current offer, and see the full details for yourself. Your future mornings will thank you for starting today — not with a miracle, but with a routine you will actually keep.&rdquo;</blockquote>
+    </div>
+    <p class="script-note">Script length: 436 spoken words, roughly 2 minutes 45 seconds at a natural pace.</p>
+
+    <h3>Three alternate hooks (SPEC)</h3>
+    <ol>
+      <li><strong>The chair test:</strong> &ldquo;Quick test: stand up from your chair right now. If your back complained, keep watching — this ten-minute home routine was made for exactly that moment.&rdquo;</li>
+      <li><strong>The skeptic hook:</strong> &ldquo;You&rsquo;ve tried the creams. You&rsquo;ve tried the stretches you found online. Here&rsquo;s why a supported routine at home is different — and what it honestly can&rsquo;t do.&rdquo;</li>
+      <li><strong>The morning hook:</strong> &ldquo;The first ten minutes of your morning decide how your back feels all day. Here&rsquo;s a calmer way to spend them.&rdquo;</li>
+    </ol>
+
+    <h3>B-roll list (SPEC)</h3>
+    <ul>
+      <li>Alarm clock, feet touching the floor, person pausing and stretching gently (no pain theatrics).</li>
+      <li>Coffee being made; morning light through a window.</li>
+      <li>Person settling onto the device at home, relaxed, reading or watching the news.</li>
+      <li>Close-up: one-button start; device positioned to support the lower back.</li>
+      <li>Desk chair, car seat, garden tools — quick cuts of everyday stiffness moments.</li>
+      <li>Shoes going on; front door opening; a comfortable morning walk.</li>
+      <li>Evening version: lamp light, book, device in the same spot (routine consistency visual).</li>
+      <li>End card: product, clear offer terms, &ldquo;comfort routine — not a medical treatment&rdquo; line.</li>
+    </ul>
+
+    <h3>UGC brief version of the same concept (SPEC)</h3>
+    <ul>
+      <li><strong>Creator:</strong> US-based, 45–65, natural on-camera presence. Real home setting, morning light. No medical professional costume or claims.</li>
+      <li><strong>Format:</strong> 45–60 seconds, vertical, captions burned in. Hook in the first 2 seconds.</li>
+    </ul>
+    <h4>Script beats</h4>
+    <ol>
+      <li><strong>Hook (0:00–0:03):</strong> &ldquo;My back is stiffest right when I wake up, so I changed my first ten minutes.&rdquo;</li>
+      <li><strong>Demo (0:03–0:30):</strong> Show the morning routine — coffee, device session, getting dressed. Speak in first person about comfort and routine only.</li>
+      <li><strong>Honest limit (0:30–0:45):</strong> &ldquo;It&rsquo;s not a treatment and it doesn&rsquo;t fix everything. It&rsquo;s the routine I actually stick to.&rdquo;</li>
+      <li><strong>Close (0:45–0:60):</strong> &ldquo;If your mornings feel like mine did, look at the details and decide for yourself.&rdquo;</li>
+    </ol>
+    <ul>
+      <li><strong>Must avoid:</strong> Cure/treatment language, before/after claims, invented results, competitor put-downs, pressure tactics.</li>
+      <li><strong>Deliverables:</strong> 1 main video + 1 alternate-hook version; raw footage optional add-on; usage rights and duration agreed in writing before filming.</li>
+    </ul>
+  </section>
+
+  <!-- 05 SPEC VSL 2 -->
+  <section id="spec2">
+    <div class="sec-head"><span class="sec-num">05</span><h2>SPEC VSL 2 — Daily Wellness Supplement Routine</h2></div>
+    <p><span class="spec-badge">SPEC — fictional product, not client work</span></p>
+    <div class="spec-meta">
+      <ul>
+        <li><strong>Spec product:</strong> &ldquo;Daily Rhythm&rdquo; — a fictional once-daily wellness supplement drink mix positioned around routine, taste, and consistency. No ingredient efficacy claims are made in this script.</li>
+        <li><strong>Audience:</strong> US adults, roughly 30–55, busy professionals and parents who buy supplements with good intentions and quit within two weeks because the routine is annoying.</li>
+        <li><strong>Format:</strong> Short VSL, 2–3 minutes, presenter plus kitchen b-roll. Captions on.</li>
+        <li><strong>Core promise (compliant):</strong> A supplement routine simple and pleasant enough to actually keep. The script sells consistency and fit, not medical outcomes.</li>
+        <li><strong>Awareness level:</strong> Solution-aware but disappointed. They have tried supplements before; their objection is &ldquo;I never stick with it,&rdquo; not &ldquo;supplements don&rsquo;t exist.&rdquo;</li>
+      </ul>
+    </div>
+
+    <h3>Main script (SPEC)</h3>
+    <div class="beat">
+      <div class="when">[0:00–0:15]<b>Hook</b></div>
+      <blockquote>&ldquo;Be honest: how many supplement bottles are sitting half-finished in your kitchen right now? If you nodded, the problem probably isn&rsquo;t you. It&rsquo;s the routine. Daily Rhythm was built for one thing — being easy enough to actually finish.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[0:15–0:45]<b>Problem</b></div>
+      <blockquote>&ldquo;You start strong. Day one, day two, day three — you&rsquo;re on it. Then a busy morning hits. The pills are in another room. The powder tastes like a chore. The routine needs a blender, a schedule, and a level of motivation nobody has at 6 a.m. So you skip a day. Then a week. Then the bottle joins the graveyard on the top shelf, next to the other good intentions. Most people don&rsquo;t quit because they stopped caring. They quit because the routine asked for too much, too early, every single day.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[0:45–1:20]<b>Mechanism</b></div>
+      <blockquote>&ldquo;So Daily Rhythm removes the friction. One stick. One glass of water. About ten seconds. It is made to taste like something you would choose, not something you endure, and it sits next to your coffee maker — where your morning already happens. No blender. No handful of capsules. No separate trip, no separate schedule. The mechanism is not magic; it is habit design. Attach the new habit to a habit you already keep, make it pleasant, and make it fast. That is how a routine survives a busy Tuesday, not just a motivated Monday.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[1:20–1:50]<b>Proof — routine framing (no testimonials, no statistics)</b></div>
+      <blockquote>&ldquo;Picture the morning. Alarm. Coffee brewing. While it brews, you stir one stick into a glass of water and drink it standing right there in the kitchen. Done before the coffee is. That is the whole system. No app. No streak to protect. No guilt spiral when life gets busy. Just a small, repeatable step that fits inside a morning you were already going to have. Consistency is the ingredient nobody puts on the label — and it is the one that decides whether any routine works for you at all.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[1:50–2:20]<b>Objections</b></div>
+      <blockquote>&ldquo;Three fair questions. First: is this a medicine? No. Daily Rhythm is a dietary supplement, it is not intended to diagnose, treat, cure, or prevent any disease, and it does not replace advice from a qualified professional. Second: what if I miss a day? You just restart the next morning — no doubling up, no drama. Third: what if the taste isn&rsquo;t for you? Check the brand&rsquo;s actual taste guarantee and return terms before you buy. A routine you enjoy is a routine you keep, so the taste has to earn its place.&rdquo;</blockquote>
+    </div>
+    <div class="beat">
+      <div class="when">[2:20–2:45]<b>Close</b></div>
+      <blockquote>&ldquo;If your shelf of half-finished bottles looks familiar, don&rsquo;t buy another complicated routine. Try the ten-second one. Tap the link, see the flavors and the current offer, and start tomorrow morning — right next to the coffee maker, where habits actually stick.&rdquo;</blockquote>
+    </div>
+    <p class="script-note">Script length: 449 spoken words, roughly 2 minutes 50 seconds at a natural pace. A real supplement brand must add its own required label disclosures and legal review before any use.</p>
+
+    <h3>Three alternate hooks (SPEC)</h3>
+    <ol>
+      <li><strong>The graveyard hook:</strong> &ldquo;This is my supplement graveyard — four bottles, all half-finished. Here&rsquo;s the routine that finally emptied the shelf.&rdquo;</li>
+      <li><strong>The ten-second hook:</strong> &ldquo;If your morning routine takes longer than your coffee, you will quit it. Mine takes ten seconds. Watch.&rdquo;</li>
+      <li><strong>The busy-parent hook:</strong> &ldquo;I don&rsquo;t have a wellness routine. I have ninety seconds between the alarm and the chaos. This fits in ninety seconds.&rdquo;</li>
+    </ol>
+
+    <h3>Static ad angle set (SPEC)</h3>
+    <ol>
+      <li><strong>Angle: The Graveyard.</strong> Visual: kitchen shelf with several half-used supplement bottles, one fresh Daily Rhythm box in front. Headline: &ldquo;Half-finished again? Try the 10-second routine.&rdquo; Body: &ldquo;One stick. One glass of water. Done before your coffee.&rdquo;</li>
+      <li><strong>Angle: Next to the Coffee Maker.</strong> Visual: bright morning kitchen, stick being stirred into a glass beside a coffee maker. Headline: &ldquo;Habits stick where mornings happen.&rdquo; Body: &ldquo;No blender. No capsules. No separate schedule.&rdquo;</li>
+      <li><strong>Angle: Busy Tuesday.</strong> Visual: calendar-packed morning, parent/professional drinking the mix while grabbing keys. Headline: &ldquo;Built for busy Tuesdays, not motivated Mondays.&rdquo; Body: &ldquo;Fast, pleasant, repeatable — that&rsquo;s the whole system.&rdquo;</li>
+      <li><strong>Angle: Honest Label.</strong> Visual: clean product shot with a simple checklist graphic. Headline: &ldquo;No miracles. Just a routine you&rsquo;ll keep.&rdquo; Body: &ldquo;A daily supplement drink mix designed around taste and consistency.&rdquo;</li>
+      <li><strong>Angle: Flavor First.</strong> Visual: three flavor sticks fanned out, glass with ice. Headline: &ldquo;The supplement that has to taste good to work.&rdquo; Body: &ldquo;Because the best routine is the one you don&rsquo;t dread.&rdquo;</li>
+    </ol>
+    <p class="script-note">Static compliance note: no disease claims, no before/after imagery, no invented ratings or review counts. Add required supplement disclosures per the real brand&rsquo;s legal guidance.</p>
+  </section>
+
+  <!-- 06 Angle sheet -->
+  <section id="angle-sheet">
+    <div class="sec-head"><span class="sec-num">06</span><h2>One-Page Angle Sheet (SPEC — for employer review)</h2></div>
+    <p><strong>Purpose:</strong> Show how Rob builds a concept from research to a testable ad. Both rows below are spec concepts; the method is the point.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">SPEC Concept 1: Back-comfort device</th><th scope="col">SPEC Concept 2: Supplement routine</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Root cause</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Everyday stiffness is worst at transitions: waking, sitting, driving. The barrier is not information, it is a routine that fits real life.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">People quit supplements because routines are slow, unpleasant, and easy to skip — not because they lack motivation.</td></tr>
+          <tr><th scope="row">Persona</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">US adult 45–70, desk/driver/gardener, skeptical of hype, wants comfort without appointments.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">US adult 30–55, busy professional/parent, has a shelf of half-finished bottles.</td></tr>
+          <tr><th scope="row">Awareness level</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Problem-aware &rarr; solution-aware: knows the stiffness, doubts home routines.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">Solution-aware but disappointed: tried supplements, quit over friction.</td></tr>
+          <tr><th scope="row">Format</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Short VSL (2–3 min) + UGC version + statics. Animation version possible with the same script beats.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">Short VSL (2–3 min) + static set + UGC morning-routine demos.</td></tr>
+          <tr><th scope="row">Hook</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">&ldquo;If your back feels stiffest in the first ten minutes of the morning…&rdquo;</td>
+            <td data-label="SPEC Concept 2: Supplement routine">&ldquo;How many supplement bottles are sitting half-finished in your kitchen right now?&rdquo;</td></tr>
+          <tr><th scope="row">Mechanism</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Support plus routine: supported muscles around the spine, same time/place daily, ten quiet minutes.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">Habit design: attach to coffee, ten seconds, pleasant taste, zero extra equipment.</td></tr>
+          <tr><th scope="row">Proof</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Routine demonstration and consistency framing. No testimonials or statistics invented.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">Morning-routine demonstration and &ldquo;consistency is the ingredient&rdquo; framing. No clinical claims.</td></tr>
+          <tr><th scope="row">Objection handling</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">Not a medical treatment; one-button simple; clear guarantee terms.</td>
+            <td data-label="SPEC Concept 2: Supplement routine">Not a medicine; miss a day and restart; taste-guarantee terms.</td></tr>
+          <tr><th scope="row">CTA</th>
+            <td data-label="SPEC Concept 1: Back-comfort device">&ldquo;Tap the link, check the current offer, see the full details.&rdquo;</td>
+            <td data-label="SPEC Concept 2: Supplement routine">&ldquo;Tap the link, see the flavors and the current offer, start tomorrow morning.&rdquo;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How each concept gets built (method)</h3>
+    <ol>
+      <li>Mine reviews, comments, and support questions for exact customer language (&ldquo;stiffest in the morning,&rdquo; &ldquo;half-finished bottles&rdquo;).</li>
+      <li>Name the root cause in one sentence. If it cannot be said simply, the angle is not ready.</li>
+      <li>Match format to awareness: unaware audiences need story/demo first; solution-aware audiences can hear mechanism earlier.</li>
+      <li>Write three hooks per concept before writing the body. The hook is the ad; the body is the proof.</li>
+      <li>Brief editors/creators with beats, b-roll, must-avoid claims, and one clear CTA.</li>
+      <li>Launch, read the data, and iterate one variable at a time.</li>
+    </ol>
+
+    <h3>Iteration hypotheses (what to test next, and why)</h3>
+    <ul>
+      <li>If the first 3 seconds hold viewers but attention drops at the mechanism, shorten the mechanism and move the demo earlier. Hypothesis: proof-by-showing beats proof-by-explaining for skeptical audiences.</li>
+      <li>If click-through is strong but conversion is weak, the ad may be promising more than the landing page delivers. Test a closer that matches the page&rsquo;s exact offer language. Hypothesis: message match lifts conversion more than a louder hook.</li>
+      <li>If one hook wins, remake the winner in a second format (VSL hook &rarr; UGC version; UGC hook &rarr; static headline) before inventing new angles. Hypothesis: proven language travels across formats.</li>
+      <li>If comments repeat one objection (&ldquo;is this a treatment?&rdquo;, &ldquo;what does it taste like?&rdquo;), promote that objection into the first 30 seconds. Hypothesis: naming the doubt early raises trust and hold rate.</li>
+      <li>If a concept wins with one persona, test the same mechanism with a second persona&rsquo;s language (gardener vs. desk worker; parent vs. professional) rather than changing the mechanism. Hypothesis: the mechanism is sound; the mirror needs to change.</li>
+    </ul>
+
+    <h3>What success looks like (plain terms)</h3>
+    <ul>
+      <li>More viewers stay past the hook and the mechanism.</li>
+      <li>More of the right people click, and the landing page converts them at a healthy rate.</li>
+      <li>Winners become repeatable formats the team can brief again next week.</li>
+    </ul>
+  </section>
+
+  <!-- 07 Creative-test offer -->
+  <section id="offer">
+    <div class="offer">
+      <h2>Creative-test offer</h2>
+      <p>Give me one product and your current best angle. I will return a test set — hooks, one short-form script, and static angles — on a short timeline, so you can judge the work on your own numbers before any long-term commitment.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Contact</h2></div>
+    <div class="contact-card">
+      <p class="name">Robert Gordon</p>
+      <p class="where">Tel Aviv, Israel</p>
+      <div class="contact-links">
+        <a class="primary" href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+        <a href="https://linkedin.com/in/robert-wayne-gordon-jr">linkedin.com/in/robert-wayne-gordon-jr</a>
+        <a href="https://github.com/robwayne">github.com/robwayne</a>
+      </div>
+    </div>
+    <p class="fineprint">Production samples are from Lucyd work. Scripts labeled SPEC are format samples with fictional products — not client work.</p>
+  </footer>
+
+</div>
+</body>
+</html>
