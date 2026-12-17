@@ -9,19 +9,20 @@
 <title>Robert Gordon — Creative Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f7f5; --surface:#ffffff; --ink:#16181d; --muted:#5b6068; --faint:#8a8f98;
-    --line:#e3e3de; --accent:#b91c1c; --accent-ink:#991b1b; --accent-soft:#fdf0f0;
-    --spec-bg:#16181d; --spec-ink:#f5f5f2;
-    --radius:14px;
+    --bg:#f7f4ee; --surface:#fdfbf7; --raised:#efe9df; --ink:#1f1b16; --secondary:#5e554a; --muted:#7b7266;
+    --line:rgba(31,27,22,.09); --line-strong:rgba(31,27,22,.18);
+    --accent:#b3261e; --accent-ink:#a11f18; --accent-soft:#f3e3dc; --on-accent:#ffffff;
+    --panel:#211c16; --panel-ink:#f7f2e9; --panel-secondary:#c9c0b0;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#101114; --surface:#17191e; --ink:#f2f2ef; --muted:#a7abb3; --faint:#7c818a;
-      --line:#2a2d33; --accent:#f87171; --accent-ink:#fca5a5; --accent-soft:#2a1a1a;
-      --spec-bg:#f2f2ef; --spec-ink:#16181d;
+      --bg:#161513; --surface:#1c1a18; --raised:#262421; --ink:#efe9de; --secondary:#aaa398; --muted:#8a847a;
+      --line:rgba(239,233,222,.09); --line-strong:rgba(239,233,222,.18);
+      --accent:#e88a7d; --accent-ink:#eda294; --accent-soft:#2e201c; --on-accent:#2a120d;
+      --panel:#efe9de; --panel-ink:#211c16; --panel-secondary:#5e554a;
     }
   }
   *{box-sizing:border-box}
@@ -30,69 +31,88 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  a{color:var(--accent-ink); text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px}
-  a:hover{text-decoration-color:var(--accent)}
-  .wrap{max-width:920px; margin:0 auto; padding:0 22px}
+  ::selection{background:var(--accent-soft)}
+  a{color:var(--ink); text-decoration-color:var(--line-strong); text-underline-offset:3px; transition:color 150ms cubic-bezier(.22,1,.36,1), text-decoration-color 150ms cubic-bezier(.22,1,.36,1)}
+  a:hover{color:var(--accent-ink); text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+  @media (max-width:640px){ .wrap{padding:0 20px} }
 
   /* ---------- top nav ---------- */
   nav{
     position:sticky; top:0; z-index:10;
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    background:color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  nav .wrap{display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  nav .wrap{display:flex; align-items:center; gap:4px; padding-top:8px; padding-bottom:8px}
   nav a{
-    color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600;
-    padding:8px 10px; border-radius:999px; white-space:nowrap; min-height:36px;
+    color:var(--secondary); text-decoration:none; font-size:14px; font-weight:500;
+    padding:8px 10px; border-radius:8px; white-space:nowrap; min-height:36px;
     display:inline-flex; align-items:center;
+    transition:color 150ms cubic-bezier(.22,1,.36,1), background-color 150ms cubic-bezier(.22,1,.36,1);
   }
-  nav a:hover{color:var(--ink); background:var(--surface)}
-  nav .brand{color:var(--ink); font-weight:800; letter-spacing:-.01em; padding-left:0}
+  nav a:hover{color:var(--ink); background:var(--raised)}
+  nav .brand{color:var(--ink); font-size:16px; font-weight:600; padding-left:0; margin-right:8px}
   nav .brand:hover{background:transparent}
-  @media (max-width:760px){ nav{position:static} section,footer{scroll-margin-top:12px} }
+  @media (max-width:760px){
+    nav .wrap{overflow-x:auto; scrollbar-width:none}
+    nav .wrap::-webkit-scrollbar{display:none}
+  }
 
   /* ---------- hero ---------- */
-  header{padding:64px 0 8px}
-  .role{font-size:15px; font-weight:700; color:var(--accent-ink); margin:0 0 10px}
-  h1{font-size:clamp(40px,8vw,68px); line-height:1.02; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
-  .lede{font-size:clamp(18px,2.6vw,21px); line-height:1.55; color:var(--muted); max-width:44em; margin:0 0 26px}
-  .lede strong{color:var(--ink); font-weight:700}
-  .contact-line{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; color:var(--muted); margin-bottom:40px}
-  .contact-line a{font-weight:600; padding:4px 0}
-  .stats{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
-    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;
+  header{padding:64px 0 8px; animation:rise 400ms cubic-bezier(.22,1,.36,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ header{animation:none} }
+  .role{font-size:16px; font-weight:600; color:var(--ink); margin:0 0 12px; display:flex; align-items:center; gap:12px}
+  .role::before{content:""; width:24px; height:2px; background:var(--accent); flex:0 0 auto}
+  h1{font-size:clamp(40px,7vw,64px); line-height:1.04; letter-spacing:-.02em; font-weight:500; margin:0 0 16px}
+  .lede{font-size:20px; line-height:1.55; color:var(--secondary); max-width:44em; margin:0 0 24px}
+  .lede strong{color:var(--ink); font-weight:600}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin:0 0 24px}
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:12px 20px;
+    border-radius:10px; font-size:15px; font-weight:600; text-decoration:none;
+    transition:background-color 150ms cubic-bezier(.22,1,.36,1), border-color 150ms cubic-bezier(.22,1,.36,1), color 150ms cubic-bezier(.22,1,.36,1), transform 150ms cubic-bezier(.22,1,.36,1);
   }
-  .stat{background:var(--surface); padding:20px 22px}
-  .stat b{display:block; font-size:32px; letter-spacing:-.02em; line-height:1.1}
-  .stat span{font-size:14px; color:var(--muted); line-height:1.45; display:block; margin-top:4px}
-  @media (max-width:640px){ .stats{grid-template-columns:1fr} .stat{padding:16px 20px} .stat b{font-size:26px} header{padding-top:40px} }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:var(--on-accent); border:1px solid var(--accent)}
+  .btn-primary:hover{color:var(--on-accent); background:color-mix(in srgb, var(--accent) 88%, var(--ink))}
+  .btn-secondary{background:var(--surface); color:var(--ink); border:1px solid var(--line-strong)}
+  .btn-secondary:hover{color:var(--ink); border-color:var(--accent)}
+  .contact-line{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:15px; color:var(--secondary); margin-bottom:40px}
+  .contact-line a{font-weight:500; padding:4px 0}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:8px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 24px}
+  .stat b{display:block; font-size:28px; font-weight:500; letter-spacing:-.01em; line-height:1.1; font-variant-numeric:tabular-nums}
+  .stat span{font-size:14px; color:var(--secondary); line-height:1.5; display:block; margin-top:4px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr; gap:12px} header{padding-top:48px} .lede{font-size:18px} }
 
   /* ---------- sections ---------- */
-  section{padding:52px 0 6px; scroll-margin-top:64px}
-  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:18px; margin-bottom:22px; flex-wrap:wrap}
-  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500}
-  h2{font-size:clamp(25px,4.5vw,34px); letter-spacing:-.02em; line-height:1.15; margin:0; font-weight:800}
-  h3{font-size:20px; letter-spacing:-.01em; margin:30px 0 10px; font-weight:700}
-  h4{font-size:16px; margin:24px 0 8px; font-weight:700}
-  p{margin:0 0 14px; max-width:46em}
-  .muted{color:var(--muted)}
-  ul{margin:0 0 16px; padding-left:1.15em; max-width:46em}
+  section{padding:64px 0 8px; scroll-margin-top:76px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; border-top:1px solid var(--line-strong); padding-top:16px; margin-bottom:24px; flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); font-weight:500; font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(24px,4vw,32px); letter-spacing:-.01em; line-height:1.15; margin:0; font-weight:500}
+  h3{font-size:20px; line-height:1.3; letter-spacing:-.01em; margin:32px 0 12px; font-weight:600}
+  h4{font-size:16px; margin:24px 0 8px; font-weight:600}
+  p{margin:0 0 16px; max-width:46em}
+  .muted{color:var(--secondary)}
+  ul{margin:0 0 16px; padding-left:20px; max-width:46em}
   li{margin-bottom:8px}
-  li::marker{color:var(--accent)}
-  ol{margin:0 0 16px; padding-left:1.3em; max-width:46em}
+  li::marker{color:var(--muted)}
+  ol{margin:0 0 16px; padding-left:24px; max-width:46em}
   ol li{margin-bottom:8px}
-  ol li::marker{color:var(--accent-ink); font-weight:700}
+  ol li::marker{color:var(--secondary); font-weight:600}
 
-  .proof-list{list-style:none; padding:0; max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .proof-list{list-style:none; padding:0; max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .proof-list li{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 20px; margin:0; font-size:15.5px; line-height:1.6;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:20px 24px; margin:0; font-size:15px; line-height:1.6;
   }
+  .proof-list li.lead{grid-column:1/-1; background:var(--raised); font-size:16px}
   @media (max-width:700px){ .proof-list{grid-template-columns:1fr} }
 
   .method{counter-reset:step; list-style:none; padding:0; max-width:none}
@@ -102,99 +122,124 @@
   }
   .method li:last-child{border-bottom:none}
   .method li::before{
-    content:counter(step); flex:0 0 auto; width:32px; height:32px; border-radius:50%;
-    background:var(--ink); color:var(--bg); font-weight:700; font-size:15px;
-    display:flex; align-items:center; justify-content:center; margin-top:1px;
+    content:counter(step, decimal-leading-zero); flex:0 0 auto; width:28px; padding-top:3px;
+    font-family:"IBM Plex Mono",monospace; font-size:14px; font-weight:500; color:var(--accent-ink);
+    font-variant-numeric:tabular-nums;
   }
-  .method p{margin:0; padding-top:3px}
+  .method p{margin:0}
 
-  .note{
-    background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-    border-radius:var(--radius); padding:20px 22px; margin:26px 0 0;
-  }
-  .note p{margin:0}
-  .note .note-title{font-weight:800; margin-bottom:6px}
+  .note{background:var(--raised); border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin:24px 0 0}
+  .note p{margin:0; font-size:15px}
+  .note .note-title{font-weight:600; font-size:16px; margin-bottom:8px; display:flex; align-items:center; gap:10px}
+  .note .note-title::before{content:""; width:16px; height:2px; background:var(--accent); flex:0 0 auto}
 
   /* ---------- work samples ---------- */
-  .sample{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; margin-bottom:18px}
-  .sample .tag{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--accent-ink); text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px}
-  .sample h3{margin:0 0 12px; font-size:22px}
+  .sample{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:32px; margin-bottom:16px}
+  .sample .tag{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); margin:0 0 8px}
+  .sample h3{margin:0 0 12px; font-size:20px}
   .sample p, .sample ul{max-width:none}
-  @media (max-width:640px){ .sample{padding:20px} }
+  @media (max-width:640px){ .sample{padding:24px} }
   .headline-list{list-style:none; padding:0}
   .headline-list li{padding:12px 0; border-bottom:1px solid var(--line); margin:0}
-  .headline-list li:last-child{border-bottom:none; padding-bottom:2px}
-  .headline-list .hl{font-weight:800; letter-spacing:-.01em}
-  .headline-list .desc{color:var(--muted); font-size:15.5px}
+  .headline-list li:last-child{border-bottom:none; padding-bottom:0}
+  .headline-list .hl{font-weight:600; font-size:15px}
+  .headline-list .desc{color:var(--secondary); font-size:15px}
+
+  /* ---------- Road Trip comment-thread mock ---------- */
+  .thread{background:var(--raised); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin:20px 0 8px; max-width:460px}
+  .thread-head{display:flex; justify-content:space-between; align-items:baseline; padding-bottom:12px; border-bottom:1px solid var(--line)}
+  .thread-head b{font-size:14px; font-weight:600}
+  .thread-head span{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
+  .comment{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+  .comment .avatar{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--surface); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--secondary)}
+  .comment .c-body{min-width:0}
+  .comment .c-meta{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+  .comment .handle{font-size:14px; font-weight:600}
+  .comment .c-time{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
+  .comment .c-text{font-size:14px; line-height:1.5; margin:2px 0 0}
+  .thread-deleted{display:flex; align-items:center; gap:10px; padding:12px 0 4px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--accent-ink)}
+  .thread-deleted::before{content:""; width:16px; height:2px; background:var(--accent); flex:0 0 auto}
+  .moment-caption{font-size:13px; color:var(--secondary); margin:8px 0 24px; max-width:46em}
+
+  /* ---------- Molten ad proofs ---------- */
+  .proofs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0 8px}
+  .proof{aspect-ratio:4/5; border-radius:12px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative}
+  .proof .can{width:54px; height:96px; border-radius:10px 10px 12px 12px; background:#2a251f; position:relative; margin:8px auto 0}
+  .proof .can::before{content:""; position:absolute; top:0; left:6px; right:6px; height:12px; border-radius:50%; background:#d8d2c4}
+  .proof .can::after{content:"MOLTEN"; position:absolute; top:44px; left:0; right:0; text-align:center; font-family:"IBM Plex Mono",monospace; font-size:8px; letter-spacing:.14em; color:#d8d2c4}
+  .proof .p-head{font-weight:600; letter-spacing:-.01em; line-height:1.2; margin:0}
+  .proof .p-sub{font-size:13px; line-height:1.45; margin:8px 0 0}
+  .proof .p-fine{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.06em; margin:12px 0 0}
+  .proof-red{background:#c0271f; color:#ffffff}
+  .proof-red .p-head{font-size:30px}
+  .proof-red .p-fine{color:rgba(255,255,255,.82)}
+  .proof-black{background:#17140f; color:#f7f2e9}
+  .proof-black .p-head{font-size:19px}
+  .proof-black .p-sub{color:#cfc8ba}
+  .proof-black .p-fine{color:#a89f8d}
+  .proof .badge{position:absolute; top:16px; right:16px; width:64px; height:64px; border-radius:50%; background:#c9a227; color:#17140f; display:flex; align-items:center; justify-content:center; text-align:center; font-family:"IBM Plex Mono",monospace; font-size:9px; line-height:1.3; letter-spacing:.04em; transform:rotate(-8deg); padding:8px}
+  @media (max-width:700px){ .proofs{grid-template-columns:1fr} .proof{max-width:340px; width:100%; margin:0 auto} }
 
   /* ---------- spec ---------- */
   .spec-badge{
-    display:inline-block; background:var(--spec-bg); color:var(--spec-ink);
+    display:inline-flex; align-items:center; gap:8px; background:var(--surface); color:var(--ink);
+    border:1px solid var(--line-strong);
     font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500;
-    letter-spacing:.1em; padding:5px 10px; border-radius:6px; text-transform:uppercase;
+    padding:6px 10px; border-radius:6px;
   }
-  .spec-meta{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 26px; margin:18px 0 8px}
+  .spec-badge::before{content:""; width:8px; height:8px; background:var(--accent); flex:0 0 auto}
+  .spec-meta{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; margin:16px 0 8px}
   .spec-meta ul{margin:0; max-width:none}
+  .spec-meta li{font-size:15px}
   .spec-meta li:last-child{margin-bottom:0}
-  @media (max-width:640px){ .spec-meta{padding:18px 20px} }
+  @media (max-width:640px){ .spec-meta{padding:20px} }
 
-  .beat{display:grid; grid-template-columns:170px 1fr; gap:8px 26px; padding:20px 0; border-bottom:1px solid var(--line)}
+  .beat{display:grid; grid-template-columns:168px 1fr; gap:8px 24px; padding:20px 0; border-bottom:1px solid var(--line)}
   .beat:last-of-type{border-bottom:none}
-  .beat .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); padding-top:5px; line-height:1.5}
-  .beat .when b{display:block; color:var(--ink); font-family:"Archivo",sans-serif; font-size:15.5px; letter-spacing:-.01em}
-  .beat blockquote{
-    margin:0; font-family:"Newsreader",Georgia,serif; font-size:19px; line-height:1.6;
-  }
+  .beat .when{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--accent-ink); padding-top:4px; line-height:1.5; font-variant-numeric:tabular-nums}
+  .beat .when b{display:block; color:var(--ink); font-family:"Archivo",sans-serif; font-size:15px; font-weight:600; margin-top:2px}
+  .beat blockquote{margin:0; font-family:"Newsreader",Georgia,serif; font-size:19px; line-height:1.6}
   @media (max-width:700px){
     .beat{grid-template-columns:1fr; gap:6px}
     .beat .when b{display:inline; margin-left:8px}
     .beat blockquote{font-size:18px}
   }
-  .script-note{font-size:14.5px; color:var(--muted); font-style:italic; margin-top:14px}
+  .script-note{font-size:14px; color:var(--secondary); margin-top:16px}
 
   /* ---------- angle sheet table ---------- */
-  .table-scroll{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
+  .table-scroll{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface)}
   table{border-collapse:collapse; width:100%; font-size:15px; line-height:1.55}
-  th,td{text-align:left; vertical-align:top; padding:14px 18px; border-bottom:1px solid var(--line)}
-  thead th{background:var(--ink); color:var(--bg); font-size:14px; letter-spacing:.01em}
-  tbody th{font-weight:700; white-space:nowrap; width:150px}
+  th,td{text-align:left; vertical-align:top; padding:16px 20px; border-bottom:1px solid var(--line)}
+  thead th{background:var(--raised); color:var(--ink); font-size:14px; font-weight:600}
+  tbody th{font-weight:600; white-space:nowrap; width:152px}
   tbody tr:last-child th, tbody tr:last-child td{border-bottom:none}
   @media (max-width:760px){
     .table-scroll{border:none; background:transparent; overflow:visible}
     table, tbody, tr, th, td{display:block; width:100%}
     thead{display:none}
-    tbody tr{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:12px}
+    tbody tr{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:12px}
     tbody th{border:none; padding:0 0 10px; font-size:16px; white-space:normal}
     tbody td{border:none; padding:0 0 12px}
     tbody td:last-child{padding-bottom:0}
     tbody td::before{
       content:attr(data-label); display:block; font-family:"IBM Plex Mono",monospace;
-      font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:3px;
+      font-size:12px; color:var(--muted); margin-bottom:4px;
     }
   }
 
   /* ---------- offer / contact ---------- */
-  .offer{
-    background:var(--ink); color:var(--bg); border-radius:18px; padding:36px 38px; margin-top:6px;
-  }
-  .offer h2{color:var(--bg)}
-  .offer p{font-size:19px; line-height:1.6; margin:14px 0 0; max-width:40em}
-  @media (max-width:640px){ .offer{padding:26px 24px} .offer p{font-size:17.5px} }
+  .offer{background:var(--panel); color:var(--panel-ink); border-radius:20px; padding:40px; margin-top:8px}
+  .offer h2{color:var(--panel-ink)}
+  .offer p{font-size:18px; line-height:1.6; margin:16px 0 24px; max-width:40em}
+  @media (max-width:640px){ .offer{padding:28px 24px} .offer p{font-size:17px} }
 
-  footer{padding:52px 0 64px}
-  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px}
-  .contact-card .name{font-size:22px; font-weight:800; letter-spacing:-.01em; margin:0 0 4px}
-  .contact-card .where{color:var(--muted); margin:0 0 18px}
-  .contact-links{display:flex; flex-wrap:wrap; gap:10px}
-  .contact-links a{
-    display:inline-flex; align-items:center; min-height:44px; padding:10px 18px;
-    border:1px solid var(--line); border-radius:999px; text-decoration:none;
-    color:var(--ink); font-weight:600; font-size:15px; background:var(--bg);
-  }
-  .contact-links a:hover{border-color:var(--accent); color:var(--accent-ink)}
-  .contact-links a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-  @media (prefers-color-scheme: dark){ .contact-links a.primary{color:#1a0d0d} }
-  .fineprint{font-size:13.5px; color:var(--faint); margin-top:22px}
+  footer{padding:64px 0 64px; scroll-margin-top:76px}
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px 32px}
+  @media (max-width:640px){ .contact-card{padding:24px} }
+  .contact-card .name{font-size:20px; font-weight:600; letter-spacing:-.01em; margin:0 0 4px}
+  .contact-card .where{color:var(--secondary); margin:0 0 20px}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px}
+  .fineprint{font-size:13px; color:var(--muted); margin-top:20px}
 
   @media print{
     nav{display:none}
@@ -210,13 +255,13 @@
 <nav aria-label="Portfolio sections">
   <div class="wrap">
     <a class="brand" href="#top">Robert Gordon</a>
-    <a href="#proof">Production proof</a>
-    <a href="#method">How I build</a>
-    <a href="#work">Selected work</a>
-    <a href="#spec1">SPEC VSL 1</a>
-    <a href="#spec2">SPEC VSL 2</a>
-    <a href="#angle-sheet">Angle sheet</a>
-    <a href="#offer">Creative test</a>
+    <a href="#proof">Proof</a>
+    <a href="#method">Method</a>
+    <a href="#work">Work</a>
+    <a href="#spec1">Spec 1</a>
+    <a href="#spec2">Spec 2</a>
+    <a href="#angle-sheet">Angles</a>
+    <a href="#offer">Test</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -224,18 +269,22 @@
 <div class="wrap" id="top">
 
   <header>
-    <p class="role">UGC and paid-social creative strategy</p>
+    <p class="role">UGC briefs and static ads for regulated brands &mdash; built to pass review</p>
     <h1>Robert Gordon</h1>
     <p class="lede">Junior Creative Strategist at <strong>Lucyd</strong> since May 2026, building UGC briefs and static ad concepts for Meta and TikTok across <strong>12 ecommerce cannabis, hemp and wellness brands</strong> — policy-compliant creative in regulated categories, iterated from performance data.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:robwaynegordon@gmail.com">Email me</a>
+      <a class="btn btn-secondary" href="#work">See the work</a>
+    </div>
     <div class="contact-line">
       <span>Tel Aviv, Israel (European hours)</span>
       <a href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
       <a href="https://linkedin.com/in/robert-wayne-gordon-jr">linkedin.com/in/robert-wayne-gordon-jr</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>12 brands</b><span>ecommerce cannabis, hemp and wellness brands across Meta and TikTok</span></div>
-      <div class="stat"><b>6 / week</b><span>new concepts on the lead account&rsquo;s weekly UGC pipeline, angle to deliverable review</span></div>
-      <div class="stat"><b>50 blocks</b><span>Meta ad copy set delivered across four brands</span></div>
+      <div class="stat"><b>12</b><span>ecommerce cannabis, hemp and wellness brands across Meta and TikTok</span></div>
+      <div class="stat"><b>6</b><span>new concepts a week on the lead account&rsquo;s UGC pipeline, angle to deliverable review</span></div>
+      <div class="stat"><b>50</b><span>Meta ad copy blocks delivered across four brands</span></div>
     </div>
   </header>
 
@@ -244,7 +293,7 @@
     <div class="sec-head"><span class="sec-num">01</span><h2>Production proof — Lucyd</h2></div>
     <p class="muted">Junior Creative Strategist, May 2026–present</p>
     <ul class="proof-list">
-      <li>UGC video briefs and static ad concepts for Meta and TikTok across 12 ecommerce cannabis, hemp and wellness brands</li>
+      <li class="lead">UGC video briefs and static ad concepts for Meta and TikTok across 12 ecommerce cannabis, hemp and wellness brands</li>
       <li>Weekly UGC pipeline for a lead account: 6 new concepts a week, from angle and hook through creator briefing on Billo to deliverable review</li>
       <li>Iteration from performance data: hook rate, CTR, CPA, ROAS and hold rate turned into new angles and tests</li>
       <li>Policy-compliant creative in regulated categories: 21+ gating, no health or potency claims</li>
@@ -277,6 +326,32 @@
       <p class="tag">Sample 1 — UGC video brief</p>
       <h3>Road Trip — &ldquo;No Comment&rdquo; (mushroom gummies brand)</h3>
       <p><strong>Concept:</strong> the creator plays the loudest skeptic in the comments — months of &ldquo;this stuff is fake&rdquo; — orders the free sample still talking it down, tries it, then silently deletes every one of his own comments. The delete is the punchline; nothing is explained out loud.</p>
+      <div class="thread" aria-label="Mock comment thread from the brief">
+        <div class="thread-head"><b>Comments</b><span>mock thread</span></div>
+        <div class="comment">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div class="c-body">
+            <div class="c-meta"><span class="handle">@skeptic.in.the.comments</span><span class="c-time">2w</span></div>
+            <p class="c-text">this stuff is fake, calling it now</p>
+          </div>
+        </div>
+        <div class="comment">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div class="c-body">
+            <div class="c-meta"><span class="handle">@skeptic.in.the.comments</span><span class="c-time">1w</span></div>
+            <p class="c-text">been saying it for months. still fake lol</p>
+          </div>
+        </div>
+        <div class="comment">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div class="c-body">
+            <div class="c-meta"><span class="handle">@skeptic.in.the.comments</span><span class="c-time">3d</span></div>
+            <p class="c-text">fine. ordered the free sample to prove it. will report back</p>
+          </div>
+        </div>
+        <p class="thread-deleted">3 comments deleted by the author</p>
+      </div>
+      <p class="moment-caption">Mock thread rebuilt from the brief. The delete is the punchline &mdash; nothing is explained out loud.</p>
       <ul>
         <li><strong>Direction:</strong> commit to the skeptic completely in the first half, no winking; the silent delete at the end lands harder the more genuine the doubt was</li>
         <li><strong>Compliance built into the brief:</strong> 21+ only in frame, no driving or car interiors, no statements about how the product made him feel, no naming ingredients beyond approved lines, no swearing</li>
@@ -289,6 +364,32 @@
       <p class="tag">Sample 2 — Static ad concepts</p>
       <h3>Molten — THC cola brand (6 concepts, Meta/Instagram)</h3>
       <p><strong>Strategic note:</strong> test a harder alcohol-replacement position against a category of soft fruity seltzer branding, using whiskey-cola familiarity as the wedge. Concepts stay simple and product-forward; credibility and personality are carried by copy.</p>
+      <div class="proofs" aria-label="Three Molten concepts rebuilt as ad proofs">
+        <div class="proof proof-red">
+          <div class="can" aria-hidden="true"></div>
+          <div>
+            <p class="p-head">&ldquo;CALI SOBER.&rdquo;</p>
+            <p class="p-fine">0% ALCOHOL &middot; 5MG PER CAN</p>
+          </div>
+        </div>
+        <div class="proof proof-black">
+          <span class="badge">0%<br>ALCOHOL</span>
+          <div class="can" aria-hidden="true"></div>
+          <div>
+            <p class="p-head">&ldquo;WE TOOK OUT THE ALCOHOL. NOT THE BUZZ.&rdquo;</p>
+            <p class="p-fine">WHISKEY-COLA RITUAL &middot; ZERO ALCOHOL</p>
+          </div>
+        </div>
+        <div class="proof proof-black">
+          <div class="can" aria-hidden="true"></div>
+          <div>
+            <p class="p-head">&ldquo;YOU&rsquo;LL FEEL F#KING INVINCIBLE.&rdquo;</p>
+            <p class="p-sub">legally we have to remind you that you won&rsquo;t be.</p>
+            <p class="p-fine">WHISKEY COLA FLAVOR &middot; ZERO ALCOHOL</p>
+          </div>
+        </div>
+      </div>
+      <p class="moment-caption">Three of the six concepts, rebuilt as proofs from the deck descriptions. Full set below.</p>
       <ul class="headline-list">
         <li><span class="hl">&ldquo;CALI SOBER.&rdquo;</span> <span class="desc">— single can on a flat red field, fine-print 0% ALCOHOL badge. USP: zero alcohol, 5mg per can</span></li>
         <li><span class="hl">&ldquo;THE ONLY THC DRINK THAT DOESN&rsquo;T TASTE LIKE A BATH BOMB.&rdquo;</span> <span class="desc">— one dark can upright, pastel competitor cans knocked over around it. USP: smoky cola flavor, category differentiation</span></li>
@@ -306,7 +407,7 @@
   <!-- 04 SPEC VSL 1 -->
   <section id="spec1">
     <div class="sec-head"><span class="sec-num">04</span><h2>SPEC VSL 1 — At-Home Back-Comfort Device</h2></div>
-    <p><span class="spec-badge">SPEC — fictional product, not client work</span></p>
+    <p><span class="spec-badge">Spec — fictional product, not client work</span></p>
     <div class="spec-meta">
       <ul>
         <li><strong>Spec product:</strong> &ldquo;BackEase Home&rdquo; — a fictional at-home back-comfort device used while lying down or seated, designed to support the muscles around the spine as part of a daily comfort routine.</li>
@@ -384,7 +485,7 @@
   <!-- 05 SPEC VSL 2 -->
   <section id="spec2">
     <div class="sec-head"><span class="sec-num">05</span><h2>SPEC VSL 2 — Daily Wellness Supplement Routine</h2></div>
-    <p><span class="spec-badge">SPEC — fictional product, not client work</span></p>
+    <p><span class="spec-badge">Spec — fictional product, not client work</span></p>
     <div class="spec-meta">
       <ul>
         <li><strong>Spec product:</strong> &ldquo;Daily Rhythm&rdquo; — a fictional once-daily wellness supplement drink mix positioned around routine, taste, and consistency. No ingredient efficacy claims are made in this script.</li>
@@ -513,6 +614,7 @@
     <div class="offer">
       <h2>Creative-test offer</h2>
       <p>Give me one product and your current best angle. I will return a test set — hooks, one short-form script, and static angles — on a short timeline, so you can judge the work on your own numbers before any long-term commitment.</p>
+      <a class="btn btn-primary" href="mailto:robwaynegordon@gmail.com">Email me</a>
     </div>
   </section>
 
@@ -523,9 +625,9 @@
       <p class="name">Robert Gordon</p>
       <p class="where">Tel Aviv, Israel</p>
       <div class="contact-links">
-        <a class="primary" href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
-        <a href="https://linkedin.com/in/robert-wayne-gordon-jr">linkedin.com/in/robert-wayne-gordon-jr</a>
-        <a href="https://github.com/robwayne">github.com/robwayne</a>
+        <a class="btn btn-primary" href="mailto:robwaynegordon@gmail.com">robwaynegordon@gmail.com</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/robert-wayne-gordon-jr">linkedin.com/in/robert-wayne-gordon-jr</a>
+        <a class="btn btn-secondary" href="https://github.com/robwayne">github.com/robwayne</a>
       </div>
     </div>
     <p class="fineprint">Production samples are from Lucyd work. Scripts labeled SPEC are format samples with fictional products — not client work.</p>
